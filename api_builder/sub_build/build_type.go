@@ -61,6 +61,9 @@ func BuildType[Scheme interfaces.SchemeInterface](typeScheme Scheme, builder *co
 					Default:  field.Default,
 				}
 				parseFunc = fmt.Sprintf("Parse%sValue", baseTypeName)
+				if strings.HasPrefix(field.Types[0], "Array of ") {
+					parseFunc = fmt.Sprintf("Parse%sValues", baseTypeName)
+				}
 				hasPolyFields = true
 			}
 		CheckGeneric:

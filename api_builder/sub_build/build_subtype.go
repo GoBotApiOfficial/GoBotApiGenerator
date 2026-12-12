@@ -61,6 +61,9 @@ func BuildSubtype[Scheme interfaces.SchemeInterface](typeScheme Scheme, builder 
 			utils.IsPolymorphicValue(baseScheme.GetName(), baseScheme.GetDescription()) {
 			fieldTypes = []string{strings.ReplaceAll(fieldTypes[0], baseTypeName, baseTypeName+"Value")}
 			parseFunc = fmt.Sprintf("Parse%sValue", baseTypeName)
+			if strings.HasPrefix(fieldTypes[0], "Array of ") {
+				parseFunc = fmt.Sprintf("Parse%sValues", baseTypeName)
+			}
 			hasPolyFields = true
 		}
 		genericName := utils.FixGeneric(
