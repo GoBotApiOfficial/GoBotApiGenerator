@@ -12,10 +12,15 @@ import (
 func (ctx *Context) DownloadApiTL() *types.ApiTL {
 	resp, err := soup.Get(consts.BotApiLink)
 	if err != nil {
+		_, _ = fmt.Fprintln(os.Stderr, "Unable to download the Bot API schema:", err)
 		os.Exit(1)
 	}
 	doc := soup.HTMLParse(resp)
 	devRules := doc.Find("div", "id", "dev_page_content")
+	if devRules.Error != nil {
+		_, _ = fmt.Fprintln(os.Stderr, "Unexpected Bot API page:", devRules.Error)
+		os.Exit(1)
+	}
 	var currName string
 	var isMethod bool
 	var version string
