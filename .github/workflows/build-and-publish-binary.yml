@@ -63,6 +63,8 @@ jobs:
           go mod tidy
           go run .
           cd gobotapi && go mod tidy
+          go build ./...
+          go vet ./...
       - name: Checkout Project
         env:
           PToken: ${{ secrets.PToken }}
