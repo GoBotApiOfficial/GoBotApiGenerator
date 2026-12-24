@@ -14,7 +14,7 @@ func (ctx *Context) BuildHandleUpdate() {
 	builder := component.NewBuilder()
 	builder.SetPackage(utils.MainPackage())
 	builder.AddImport("", fmt.Sprintf("%s/types", consts.PackageName))
-	builder.AddFunc("ctx *BasicClient", "handleUpdate", []string{"user *types.User", "token string", "update types.Update"}, "")
+	builder.AddFunc("ctx *BasicClient", "handleUpdate", []string{"user *types.BotFullInfo", "token string", "update types.Update"}, "")
 	builder.InitVarStruct("client", "&Client")
 	builder.FillField("Token", "token")
 	builder.FillField("BasicClient", "ctx")
