@@ -6,7 +6,6 @@ import (
 	"BotApiCompiler/api_grabber/types"
 	"BotApiCompiler/consts"
 	"fmt"
-	"golang.org/x/exp/slices"
 	"sort"
 	"strings"
 )
@@ -27,7 +26,7 @@ func BuildCheck(builder *component.Context, isMethod bool, sendChildTypes map[st
 			entityName = fmt.Sprintf("x%d", i)
 		}
 		originalEntityName := entityName
-		isChatIDWithUsername := fieldTypes.Name == "chat_id" && slices.Contains(fieldTypes.Types, "Integer") && slices.Contains(fieldTypes.Types, "String")
+		isChatIDWithUsername := utils.IsChatIDWithUsername(fieldTypes.Name, fieldTypes.Types)
 		if fieldTypes.Optional || isChatIDWithUsername {
 			builder.AddIf(fmt.Sprintf("%s != nil", entityName))
 			if !strings.Contains(genericNameTmp, "any") && len(fieldTypes.FullTypes) == 0 {
@@ -48,14 +47,14 @@ func BuildCheck(builder *component.Context, isMethod bool, sendChildTypes map[st
 				builder.AddImport("", fmt.Sprintf("%s/types", consts.PackageName))
 				if utils.IsSimpleGeneric([]string{genericName}) {
 					fixedCases = append(fixedCases, genericName)
-					if genericName == "int" {
-						fixedCases = append(fixedCases, "int64")
-					}
 				} else {
 					fixedCases = append(fixedCases, fmt.Sprintf("*types.%s", genericName))
 				}
 			} else {
 				fixedCases = append(fixedCases, genericName)
+			}
+			if genericName == "int" {
+				fixedCases = append(fixedCases, "int64")
 			}
 		}
 		builder.AddCase(false, fixedCases)
