@@ -36,7 +36,6 @@ func BuildType[Scheme interfaces.SchemeInterface](typeScheme Scheme, builder *co
 		var aliasFields []AliasFieldTL
 		hasPolyFields := false
 		for _, field := range typesOrdered {
-			jsonName := field.Name
 			if field.Types[0] == "InputFile" || consts.GenericInputRgx.MatchString(field.Types[0]) {
 				field.Optional = false
 			}
@@ -67,6 +66,7 @@ func BuildType[Scheme interfaces.SchemeInterface](typeScheme Scheme, builder *co
 				hasPolyFields = true
 			}
 		CheckGeneric:
+			jsonName := field.Name
 			isFieldRawImport := utils.IsRawField(field.Types)
 			if isFieldRawImport {
 				builder.AddImport("rawTypes", fmt.Sprintf("%s/types/raw", consts.PackageName))
